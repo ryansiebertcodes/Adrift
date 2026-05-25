@@ -1,0 +1,1 @@
+I'd like to build word puzzle game with 14 words split into groups of 5, 4, 3, and 2. Groups cascade thematically. After each correct solve reveal a short vague label hinting at the next group's theme. Use Union-Find for group validation. Start with one hardcoded example puzzle and a clean minimal UI.  I will also need a free or open source database to develop new puzzles.
