@@ -44,16 +44,9 @@ export default function App() {
   }
 
   return (
-    <div>
-      <GameView puzzle={puzzle} />
-      <div className="fixed top-3 right-3">
-        <button
-          onClick={() => { window.history.pushState({}, '', '/admin'); setRoute('/admin'); }}
-          className="text-xs text-slate-300 hover:text-slate-500 tracking-widest uppercase"
-        >
-          admin
-        </button>
-      </div>
-    </div>
+    <GameView
+      puzzle={puzzle}
+      onNavigateAdmin={() => { window.history.pushState({}, '', '/admin'); setRoute('/admin'); }}
+    />
   );
 }

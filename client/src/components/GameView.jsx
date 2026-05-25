@@ -7,6 +7,7 @@ import ScoreDisplay from './ScoreDisplay';
 import GroupSizeHints from './GroupSizeHints';
 import SubmitButton from './SubmitButton';
 import LabelReveal from './LabelReveal';
+import logo from '../../images/OnDarkWater.png';
 
 const init = (puzzle) => ({
   puzzle,
@@ -73,7 +74,7 @@ function reducer(state, action) {
   }
 }
 
-export default function GameView({ puzzle }) {
+export default function GameView({ puzzle, onNavigateAdmin }) {
   const [state, dispatch] = useReducer(reducer, puzzle, init);
   const { tileOrder, selectedWords, solvedGroups, score, wrongGuesses, wrongWords, pendingLabel, done } = state;
 
@@ -89,67 +90,88 @@ export default function GameView({ puzzle }) {
     : null;
 
   return (
-    <div className="min-h-screen bg-white flex flex-col items-center py-12 px-4">
-      <h1 className="font-garamond font-light text-6xl tracking-wide text-slate-900 mb-1">Adrift</h1>
-      <p className="font-raleway font-light text-xs text-slate-400 tracking-[0.25em] uppercase mb-8">get my drift?</p>
+    <div className="min-h-screen bg-[#f0e6db] flex flex-col">
 
-      <div className="w-full max-w-lg flex flex-col gap-6">
-        <div className="flex items-center justify-between">
-          <ScoreDisplay score={score} wrongGuesses={wrongGuesses} />
-          <GroupSizeHints groups={puzzle.groups} solvedGroups={solvedGroups} />
-        </div>
+      {/* Nav bar */}
+      <nav className="bg-[#a8c3d6] flex items-center justify-between px-6 py-2">
+        <span className="font-raleway font-light text-xs tracking-[0.25em] uppercase text-[#1a2f44] select-none">
+          adrift
+        </span>
+        <button
+          onClick={onNavigateAdmin}
+          className="font-raleway font-semibold text-xs tracking-[0.25em] uppercase text-[#1a2f44] hover:text-white transition-colors"
+        >
+          admin
+        </button>
+      </nav>
 
-        {solvedGroups.length > 0 && (
-          <div className="flex flex-col gap-2">
-            {solvedGroups.map((g) => (
-              <SolvedGroup
-                key={g.position}
-                group={g}
-                revealed={g.hintLabel}
-              />
-            ))}
+      {/* Logo constrained to board width */}
+      <div className="flex justify-center px-4 pt-5 pb-4">
+        <img src={logo} alt="Adrift" className="w-full max-w-lg object-contain rounded-lg" />
+      </div>
+
+      {/* Game content */}
+      <div className="flex flex-col items-center px-4 pb-12">
+        <div className="w-full max-w-lg flex flex-col gap-6">
+
+          <div className="flex items-center justify-between">
+            <ScoreDisplay score={score} wrongGuesses={wrongGuesses} />
+            <GroupSizeHints groups={puzzle.groups} solvedGroups={solvedGroups} />
           </div>
-        )}
 
-        {!done && activeHint && (
-          <div className="flex items-center gap-3 py-1">
-            <div className="flex-1 h-px bg-slate-100" />
-            <span className="font-raleway font-light text-xs tracking-[0.3em] uppercase text-slate-400">
-              {activeHint}
-            </span>
-            <div className="flex-1 h-px bg-slate-100" />
-          </div>
-        )}
-
-        {!done && (
-          <>
-            <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-              {remainingTiles.map(word => (
-                <WordTile
-                  key={word}
-                  word={word}
-                  selected={selectedWords.has(word)}
-                  wrong={wrongWords.has(word)}
-                  onClick={() => dispatch({ type: 'TOGGLE', word })}
+          {solvedGroups.length > 0 && (
+            <div className="flex flex-col gap-2">
+              {solvedGroups.map((g) => (
+                <SolvedGroup
+                  key={g.position}
+                  group={g}
+                  revealed={g.hintLabel}
                 />
               ))}
             </div>
+          )}
 
-            <div className="flex justify-center pt-2">
-              <SubmitButton
-                enabled={canSubmit}
-                onClick={() => dispatch({ type: 'SUBMIT' })}
-              />
+          {!done && activeHint && (
+            <div className="flex items-center gap-3 py-1">
+              <div className="flex-1 h-px bg-[#d8ccc2]" />
+              <span className="font-raleway font-light text-xs tracking-[0.3em] uppercase text-[#a89888]">
+                {activeHint}
+              </span>
+              <div className="flex-1 h-px bg-[#d8ccc2]" />
             </div>
-          </>
-        )}
+          )}
 
-        {done && (
-          <div className="text-center py-8">
-            <p className="font-garamond font-light text-3xl text-slate-800 mb-2">You got it.</p>
-            <p className="font-raleway font-light text-slate-500 text-sm">Final score: <span className="font-semibold text-slate-800">{score}</span></p>
-          </div>
-        )}
+          {!done && (
+            <>
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                {remainingTiles.map(word => (
+                  <WordTile
+                    key={word}
+                    word={word}
+                    selected={selectedWords.has(word)}
+                    wrong={wrongWords.has(word)}
+                    onClick={() => dispatch({ type: 'TOGGLE', word })}
+                  />
+                ))}
+              </div>
+
+              <div className="flex justify-center pt-2">
+                <SubmitButton
+                  enabled={canSubmit}
+                  onClick={() => dispatch({ type: 'SUBMIT' })}
+                />
+              </div>
+            </>
+          )}
+
+          {done && (
+            <div className="text-center py-8">
+              <p className="font-garamond font-light text-3xl text-slate-800 mb-2">You got it.</p>
+              <p className="font-raleway font-light text-slate-600 text-sm">Final score: <span className="font-semibold text-slate-800">{score}</span></p>
+            </div>
+          )}
+
+        </div>
       </div>
 
       <LabelReveal label={pendingLabel} onDone={() => dispatch({ type: 'CLEAR_LABEL' })} />

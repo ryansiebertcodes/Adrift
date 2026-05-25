@@ -8,8 +8,8 @@ export default function WordTile({ word, selected, wrong, onClick }) {
         selected && !wrong
           ? 'bg-slate-700 text-white scale-95 shadow-inner'
           : wrong
-          ? 'bg-red-500 text-white scale-95 animate-shake'
-          : 'bg-slate-100 text-slate-800 hover:bg-slate-200 active:scale-95 cursor-pointer',
+          ? 'bg-[#e8927c] text-white scale-95 animate-shake'
+          : 'bg-[#e4d8ce] text-slate-800 hover:bg-[#daccbf] active:scale-95 cursor-pointer',
       ]
         .filter(Boolean)
         .join(' ')}
